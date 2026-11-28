@@ -1,0 +1,27 @@
+{
+    "name": "assx/librarymanager",
+    "description": "LibraryManager - Sistema profissional de gerenciamento de bibliotecas",
+    "type": "project",
+    "license": "proprietary",
+    "require": {
+        "php": ">=8.3",
+        "ext-pdo_pgsql": "*"
+    },
+    "autoload": {
+        "psr-4": {
+            "LibraryManager\\": "app/",
+            "LibraryManager\\Core\\": "core/"
+        },
+        "files": [
+            "core/helpers.php"
+        ]
+    },
+    "scripts": {
+        "serve": "php -S localhost:8000 -t public",
+        "migrate": "php database/migrate.php"
+    },
+    "config": {
+        "sort-packages": true,
+        "optimize-autoloader": true
+    }
+}

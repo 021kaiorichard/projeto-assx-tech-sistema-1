@@ -1,0 +1,24 @@
+# LibraryManager - Apache (mod_rewrite)
+# O DocumentRoot deve apontar para a pasta /public
+
+Options -Indexes
+DirectoryIndex index.php
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Bloqueia acesso a arquivos ocultos (.env, .git etc.)
+    RewriteRule (^\.|/\.) - [F,L]
+
+    # Envia tudo que nao for arquivo/diretorio real para o front controller
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteRule ^ index.php [L]
+</IfModule>
+
+# Cabecalhos de seguranca (reforco aos definidos no PHP)
+<IfModule mod_headers.c>
+    Header set X-Content-Type-Options "nosniff"
+    Header set X-Frame-Options "SAMEORIGIN"
+    Header set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
